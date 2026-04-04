@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mentoria Med IA | ML e IA para Profissionais da Saude</title>
   <meta name="description" content="Programa de mentoria em Machine Learning e IA para medicos e profissionais da saude. Do zero ao avancado, 10 modulos, ~120 horas." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -232,7 +232,12 @@
       border-color: var(--accent); transform: translateY(-3px);
     }
     .audience-icon {
-      font-size: 1.5rem; margin-bottom: 0.75rem;
+      margin-bottom: 0.75rem; color: var(--accent);
+    }
+    .audience-icon svg {
+      width: 1.8rem; height: 1.8rem;
+      stroke: var(--accent); fill: none;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
     }
     .audience-title { font-weight: 600; margin-bottom: 0.4rem; }
     .audience-desc { color: var(--muted); font-size: 0.85rem; }
@@ -498,22 +503,22 @@
     <div class="section-divider"></div>
     <div class="audience-grid">
       <div class="audience-card">
-        <div class="audience-icon">🎓</div>
+        <div class="audience-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg></div>
         <div class="audience-title" data-i18n="aud1.title">Estudantes de Medicina</div>
         <div class="audience-desc" data-i18n="aud1.desc">Interessados em pesquisa com IA e ciencia de dados aplicada a saude.</div>
       </div>
       <div class="audience-card">
-        <div class="audience-icon">🩺</div>
+        <div class="audience-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></div>
         <div class="audience-title" data-i18n="aud2.title">Medicos e Residentes</div>
         <div class="audience-desc" data-i18n="aud2.desc">Especialistas que querem entender e avaliar modelos de IA na pratica clinica.</div>
       </div>
       <div class="audience-card">
-        <div class="audience-icon">📊</div>
+        <div class="audience-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></div>
         <div class="audience-title" data-i18n="aud3.title">Gestores de Saude</div>
         <div class="audience-desc" data-i18n="aud3.desc">Profissionais que precisam avaliar e implementar solucoes baseadas em IA.</div>
       </div>
       <div class="audience-card">
-        <div class="audience-icon">🔬</div>
+        <div class="audience-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M8 6h4"/><path d="M13 3v7"/><path d="M9 3v7"/></svg></div>
         <div class="audience-title" data-i18n="aud4.title">Pesquisadores</div>
         <div class="audience-desc" data-i18n="aud4.desc">Pesquisadores da area da saude migrando para ciencia de dados e machine learning.</div>
       </div>
