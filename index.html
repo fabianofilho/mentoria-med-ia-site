@@ -4,7 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mentoria Med IA | ML e IA para Profissionais da Saude</title>
-  <meta name="description" content="Programa de mentoria em Machine Learning e IA para medicos e profissionais da saude. Do zero ao avancado, 10 modulos, ~120 horas." />
+  <meta name="description" content="Programa gratuito de Machine Learning e IA para medicos. Do zero ao avancado, 10 modulos, ~120 horas. Notebooks interativos no Google Colab." />
+  <link rel="canonical" href="https://mentoria.fabianofilho.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mentoria.fabianofilho.com/" />
+  <meta property="og:title" content="Mentoria Med IA | ML e IA para Profissionais da Saude" />
+  <meta property="og:description" content="Programa gratuito de Machine Learning e IA para medicos. Do zero ao avancado, 10 modulos, ~120 horas. Notebooks interativos no Google Colab." />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mentoria Med IA | ML e IA para Profissionais da Saude" />
+  <meta name="twitter:description" content="Programa gratuito de Machine Learning e IA para medicos. Do zero ao avancado, 10 modulos, ~120 horas." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Mentoria Med IA",
+    "description": "Programa de mentoria em Machine Learning e Inteligencia Artificial para medicos e profissionais da saude. Do zero ao avancado.",
+    "provider": {
+      "@type": "Person",
+      "name": "Fabiano Barcellos Filho",
+      "url": "https://portfolio.fabianofilho.com"
+    },
+    "url": "https://mentoria.fabianofilho.com",
+    "educationalLevel": "Beginner to Advanced",
+    "inLanguage": "pt-BR",
+    "isAccessibleForFree": true,
+    "timeRequired": "PT120H",
+    "hasCourseInstance": {
+      "@type": "CourseInstance",
+      "courseMode": "online",
+      "courseWorkload": "PT120H"
+    }
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
@@ -399,6 +431,73 @@
     .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
     .footer-links a:hover { color: var(--accent); }
     .footer-copy { color: var(--muted); font-size: 0.8rem; margin-top: 1.5rem; }
+
+    /* LEAD FORM */
+    .lead-form {
+      max-width: 480px;
+      margin: 2rem auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .lead-form input,
+    .lead-form select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    .lead-form input:focus,
+    .lead-form select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .lead-form input::placeholder {
+      color: var(--muted);
+    }
+    .lead-form .btn-submit {
+      padding: 0.85rem 2rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .lead-form .btn-submit:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+    .lead-form .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success .check-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .form-success h3 {
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+    .form-error {
+      color: #ef4444;
+      font-size: 0.85rem;
+      display: none;
+    }
 
     /* ALT SECTION BG */
     .bg-alt { background: var(--bg2); }
@@ -818,11 +917,33 @@
       <h2 class="section-title" data-i18n="cta.title">Comece Sua Jornada em IA na Saude</h2>
       <div class="section-divider" style="margin-left: auto; margin-right: auto;"></div>
       <p class="cta-text" data-i18n="cta.text">
-        Vagas limitadas. Entre em contato para saber mais sobre o programa, valores e proximas turmas.
+        Curso 100% gratuito. Cadastre-se para receber acesso ao conteudo e atualizacoes.
       </p>
-      <div class="hero-cta">
-        <a href="https://www.linkedin.com/in/fabianofilho/" target="_blank" class="btn btn-primary">LinkedIn</a>
-        <a href="https://portfolio.fabianofilho.com" target="_blank" class="btn btn-outline" data-i18n="cta.portfolio">Portfolio</a>
+
+      <form class="lead-form" id="leadForm" onsubmit="return submitLead(event)">
+        <input type="text" name="name" placeholder="Seu nome" data-i18n-placeholder="form.name" required />
+        <input type="email" name="email" placeholder="Seu melhor email" data-i18n-placeholder="form.email" required />
+        <select name="profile" required>
+          <option value="" disabled selected data-i18n="form.profile">Seu perfil</option>
+          <option value="estudante" data-i18n="form.estudante">Estudante de Medicina</option>
+          <option value="residente" data-i18n="form.residente">Residente</option>
+          <option value="medico" data-i18n="form.medico">Medico(a)</option>
+          <option value="pesquisador" data-i18n="form.pesquisador">Pesquisador(a)</option>
+          <option value="gestor" data-i18n="form.gestor">Gestor(a) em Saude</option>
+          <option value="outro" data-i18n="form.outro">Outro</option>
+        </select>
+        <input type="text" name="institution" placeholder="Instituicao (opcional)" data-i18n-placeholder="form.institution" />
+        <div class="form-error" id="formError"></div>
+        <button type="submit" class="btn-submit" id="btnSubmit" data-i18n="form.submit">Quero Participar</button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="check-icon">&#10003;</div>
+        <h3 data-i18n="form.success_title">Inscricao confirmada!</h3>
+        <p style="color: var(--muted);" data-i18n="form.success_text">Voce recebera acesso ao curso em breve. Enquanto isso, acesse:</p>
+        <div class="hero-cta" style="margin-top: 1rem;">
+          <a href="https://ml4md.fabianofilho.com" target="_blank" class="btn btn-primary" data-i18n="form.access_course">Acessar o Curso</a>
+        </div>
       </div>
     </div>
   </div>
@@ -928,8 +1049,11 @@
       'mentor.cta': 'Ver Portfolio Completo',
       'cta.label': '// inscreva-se',
       'cta.title': 'Comece Sua Jornada em IA na Saude',
-      'cta.text': 'Vagas limitadas. Entre em contato para saber mais sobre o programa, valores e proximas turmas.',
-      'cta.portfolio': 'Portfolio',
+      'cta.text': 'Curso 100% gratuito. Cadastre-se para receber acesso ao conteudo e atualizacoes.',
+      'form.submit': 'Quero Participar',
+      'form.success_title': 'Inscricao confirmada!',
+      'form.success_text': 'Voce recebera acesso ao curso em breve. Enquanto isso, acesse:',
+      'form.access_course': 'Acessar o Curso',
       'footer.sub': 'Machine Learning e IA para Profissionais da Saude'
     },
     en: {
@@ -1006,8 +1130,11 @@
       'mentor.cta': 'View Full Portfolio',
       'cta.label': '// sign up',
       'cta.title': 'Start Your Journey in AI for Healthcare',
-      'cta.text': 'Limited spots available. Get in touch to learn more about the program, pricing and upcoming cohorts.',
-      'cta.portfolio': 'Portfolio',
+      'cta.text': '100% free course. Sign up to get access to the content and updates.',
+      'form.submit': 'Join Now',
+      'form.success_title': 'Registration confirmed!',
+      'form.success_text': 'You will receive access to the course soon. In the meantime:',
+      'form.access_course': 'Access the Course',
       'footer.sub': 'Machine Learning and AI for Health Professionals'
     }
   };
@@ -1032,6 +1159,67 @@
     currentLang = currentLang === 'pt' ? 'en' : 'pt';
     document.getElementById('lang-btn').textContent = currentLang === 'pt' ? 'EN' : 'PT';
     applyTranslations(currentLang);
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  var SUPABASE_URL = 'https://iutwiaxeienjhvkvrcul.supabase.co';
+  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml1dHdpYXhlaWVuamh2a3ZyY3VsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUxOTUzMzIsImV4cCI6MjA5MDc3MTMzMn0.a1HbgvY7RX7gA8wSlz0zm1mnOlBoaJVIW9Zx19HLYCM';
+  var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  function getUtmParams() {
+    var params = new URLSearchParams(window.location.search);
+    return {
+      utm_source: params.get('utm_source') || null,
+      utm_medium: params.get('utm_medium') || null,
+      utm_campaign: params.get('utm_campaign') || null
+    };
+  }
+
+  async function submitLead(e) {
+    e.preventDefault();
+    var form = document.getElementById('leadForm');
+    var btn = document.getElementById('btnSubmit');
+    var errorEl = document.getElementById('formError');
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    errorEl.style.display = 'none';
+
+    var utm = getUtmParams();
+    var data = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim().toLowerCase(),
+      profile: form.profile.value,
+      institution: form.institution.value.trim() || null,
+      utm_source: utm.utm_source,
+      utm_medium: utm.utm_medium,
+      utm_campaign: utm.utm_campaign
+    };
+
+    try {
+      var result = await supabaseClient.from('leads').insert([data]);
+      if (result.error) {
+        if (result.error.code === '23505') {
+          errorEl.textContent = 'Este email ja esta cadastrado!';
+        } else {
+          errorEl.textContent = 'Erro ao enviar. Tente novamente.';
+        }
+        errorEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Quero Participar';
+        return false;
+      }
+      form.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    } catch (err) {
+      errorEl.textContent = 'Erro de conexao. Tente novamente.';
+      errorEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Quero Participar';
+    }
+    return false;
   }
 </script>
 
