@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentoria Med IA | ML e IA para Profissionais da Saude</title>
+  <meta name="description" content="Programa de mentoria em Machine Learning e IA para medicos e profissionais da saude. Do zero ao avancado, 10 modulos, ~120 horas." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #111827;
+      --bg3: #1a2235;
+      --accent: #3b82f6;
+      --accent2: #06b6d4;
+      --green: #10b981;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --card: #131c2e;
+      --nav-bg: rgba(10, 14, 26, 0.85);
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --bg2: #f1f5f9;
+      --bg3: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --card: #ffffff;
+      --nav-bg: rgba(248, 250, 252, 0.9);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-left {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    #lang-btn {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 0.28rem 0.65rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.08em;
+    }
+    #lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .nav-right {
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    #theme-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 0.28rem 0.55rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center;
+      line-height: 1;
+    }
+    #theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    #theme-btn svg {
+      width: 1rem; height: 1rem;
+      stroke: currentColor; fill: none;
+      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .nav-logo {
+      font-family: 'Fira Code', monospace;
+      font-size: 1rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -20%, rgba(59,130,246,0.15), transparent),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(6,182,212,0.08), transparent);
+    }
+    .hero-inner {
+      max-width: 860px; text-align: center; position: relative; z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 999px; padding: 0.35rem 1rem;
+      font-size: 0.8rem; color: var(--accent); margin-bottom: 1.5rem;
+      font-family: 'Fira Code', monospace;
+    }
+    .hero-badge::before { content: '▶'; font-size: 0.6rem; }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700; line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.15rem; color: var(--muted);
+      max-width: 600px; margin: 0 auto 2.5rem;
+    }
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      justify-content: center; margin-bottom: 2.5rem;
+    }
+    .tag {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.3rem 0.8rem;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.6rem; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 500; text-decoration: none;
+      transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    /* SECTIONS */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem; color: var(--accent);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700; margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .section-divider {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px; margin-bottom: 3rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+    .about-text p strong { color: var(--text); }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem; text-align: center;
+    }
+    .stat-number {
+      font-size: 2rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* AUDIENCE */
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .audience-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .audience-card:hover {
+      border-color: var(--accent); transform: translateY(-3px);
+    }
+    .audience-icon {
+      font-size: 1.5rem; margin-bottom: 0.75rem;
+    }
+    .audience-title { font-weight: 600; margin-bottom: 0.4rem; }
+    .audience-desc { color: var(--muted); font-size: 0.85rem; }
+
+    /* FORMATS */
+    .formats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .format-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .format-card:hover {
+      border-color: var(--accent); transform: translateY(-3px);
+    }
+    .format-card.featured {
+      border-color: rgba(59,130,246,0.4);
+      background: linear-gradient(135deg, rgba(59,130,246,0.05), rgba(6,182,212,0.03));
+    }
+    .format-badge {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.7rem; color: var(--accent);
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 999px; padding: 0.2rem 0.7rem;
+      display: inline-block; margin-bottom: 1rem; width: fit-content;
+    }
+    .format-name {
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .format-hours {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem; color: var(--accent2); margin-bottom: 1rem;
+    }
+    .format-desc {
+      color: var(--muted); font-size: 0.875rem; margin-bottom: 1.25rem; flex: 1;
+    }
+    .format-includes {
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .format-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .format-item-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--green); flex-shrink: 0;
+    }
+
+    /* MODULES */
+    .modules-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .module-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .module-card:hover {
+      border-color: var(--accent); transform: translateY(-3px);
+    }
+    .module-header {
+      display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;
+    }
+    .module-number {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem; color: var(--accent);
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 6px; padding: 0.25rem 0.5rem;
+      min-width: 2.2rem; text-align: center;
+    }
+    .module-duration {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.7rem; color: var(--muted);
+      margin-left: auto;
+    }
+    .module-title { font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .module-desc { color: var(--muted); font-size: 0.83rem; margin-bottom: 0.75rem; }
+    .tech-pills {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+    }
+    .pill {
+      background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 4px; padding: 0.15rem 0.5rem;
+      font-size: 0.72rem; color: var(--accent);
+      font-family: 'Fira Code', monospace;
+    }
+    .modules-note {
+      margin-top: 1.5rem; padding: 1rem 1.25rem;
+      background: rgba(59,130,246,0.05); border: 1px solid rgba(59,130,246,0.15);
+      border-radius: 8px; font-size: 0.85rem; color: var(--muted);
+    }
+
+    /* OUTCOMES */
+    .outcomes-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 0.75rem;
+    }
+    .outcome-item {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .outcome-check {
+      color: var(--green); font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem;
+    }
+    .outcome-text { color: var(--muted); font-size: 0.875rem; }
+
+    /* MENTOR */
+    .mentor-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 2.5rem;
+      max-width: 700px; margin: 0 auto;
+    }
+    .mentor-name {
+      font-size: 1.4rem; font-weight: 700; margin-bottom: 0.25rem;
+    }
+    .mentor-title {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem; color: var(--accent); margin-bottom: 1.25rem;
+    }
+    .mentor-bio { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+    .mentor-affiliations {
+      display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem;
+    }
+    .mentor-aff {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .mentor-aff-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+    }
+
+    /* CTA */
+    .cta-section {
+      text-align: center; max-width: 600px; margin: 0 auto;
+    }
+    .cta-text {
+      color: var(--muted); font-size: 1rem; margin-bottom: 2rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 3rem 2rem; text-align: center;
+    }
+    .footer-name { font-weight: 600; margin-bottom: 0.5rem; }
+    .footer-links {
+      display: flex; justify-content: center; gap: 2rem;
+      list-style: none; margin-top: 1rem;
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { color: var(--muted); font-size: 0.8rem; margin-top: 1.5rem; }
+
+    /* ALT SECTION BG */
+    .bg-alt { background: var(--bg2); }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+      .outcomes-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <button id="lang-btn" onclick="toggleLang()">EN</button>
+    <a class="nav-logo" href="#">mentoria.med.ia</a>
+  </div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#sobre" data-i18n="nav.sobre">Sobre</a></li>
+      <li><a href="#formatos" data-i18n="nav.formatos">Formatos</a></li>
+      <li><a href="#curriculo" data-i18n="nav.curriculo">Curriculo</a></li>
+      <li><a href="#mentor" data-i18n="nav.mentor">Mentor</a></li>
+      <li><a href="#contato" data-i18n="nav.contato">Contato</a></li>
+    </ul>
+    <button id="theme-btn" onclick="toggleTheme()" title="Toggle theme">
+      <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge" data-i18n="hero.badge">Do Zero ao Avancado -- ~120 horas</div>
+    <h1>
+      Mentoria<br/>
+      <span class="gradient-text">Med IA</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero.sub">
+      Machine Learning e Inteligencia Artificial para Profissionais da Saude. Um programa estruturado para medicos e estudantes de medicina que desejam dominar IA aplicada a saude.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Python</span>
+      <span class="tag">Machine Learning</span>
+      <span class="tag">Deep Learning</span>
+      <span class="tag">NLP Clinico</span>
+      <span class="tag">LLMs</span>
+      <span class="tag">Google Colab</span>
+      <span class="tag">FHIR</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contato" class="btn btn-primary" data-i18n="hero.cta1">Quero Participar</a>
+      <a href="#curriculo" class="btn btn-outline" data-i18n="hero.cta2">Ver Curriculo</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="bg-alt">
+  <div class="container">
+    <p class="section-label" data-i18n="about.label">// sobre o programa</p>
+    <h2 class="section-title" data-i18n="about.title">O Que e a Mentoria Med IA?</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-i18n-html="about.p1">A <strong>Mentoria Med IA</strong> e um programa completo para profissionais da saude que desejam dominar Machine Learning e Inteligencia Artificial -- sem necessidade de experiencia previa em programacao.</p>
+        <p data-i18n-html="about.p2">Com <strong>progressao gradual, exemplos clinicos reais e notebooks interativos</strong> executaveis no Google Colab, voce aprende no seu ritmo, sem instalar nada no computador.</p>
+        <p data-i18n-html="about.p3">O programa foi desenhado por um <strong>medico e cientista de dados</strong>, com foco em aplicacoes praticas e relevantes para o contexto clinico brasileiro.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">10</div>
+          <div class="stat-label" data-i18n="stat.modules">Modulos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">~120h</div>
+          <div class="stat-label" data-i18n="stat.hours">Carga horaria</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">28</div>
+          <div class="stat-label" data-i18n="stat.weeks">Semanas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">0</div>
+          <div class="stat-label" data-i18n="stat.prereq">Pre-requisito em codigo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section id="publico">
+  <div class="container">
+    <p class="section-label" data-i18n="audience.label">// para quem</p>
+    <h2 class="section-title" data-i18n="audience.title">Para Quem e Este Programa?</h2>
+    <div class="section-divider"></div>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-icon">🎓</div>
+        <div class="audience-title" data-i18n="aud1.title">Estudantes de Medicina</div>
+        <div class="audience-desc" data-i18n="aud1.desc">Interessados em pesquisa com IA e ciencia de dados aplicada a saude.</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🩺</div>
+        <div class="audience-title" data-i18n="aud2.title">Medicos e Residentes</div>
+        <div class="audience-desc" data-i18n="aud2.desc">Especialistas que querem entender e avaliar modelos de IA na pratica clinica.</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">📊</div>
+        <div class="audience-title" data-i18n="aud3.title">Gestores de Saude</div>
+        <div class="audience-desc" data-i18n="aud3.desc">Profissionais que precisam avaliar e implementar solucoes baseadas em IA.</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🔬</div>
+        <div class="audience-title" data-i18n="aud4.title">Pesquisadores</div>
+        <div class="audience-desc" data-i18n="aud4.desc">Pesquisadores da area da saude migrando para ciencia de dados e machine learning.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATOS -->
+<section id="formatos" class="bg-alt">
+  <div class="container">
+    <p class="section-label" data-i18n="fmt.label">// formatos</p>
+    <h2 class="section-title" data-i18n="fmt.title">Escolha Seu Formato</h2>
+    <div class="section-divider"></div>
+    <div class="formats-grid">
+
+      <div class="format-card">
+        <div class="format-badge" data-i18n="fmt1.badge">essencial</div>
+        <div class="format-name" data-i18n="fmt1.name">Direcionado</div>
+        <div class="format-hours" data-i18n="fmt1.hours">~40 horas -- 10 semanas</div>
+        <div class="format-desc" data-i18n="fmt1.desc">Formato condensado e objetivo. Conteudo curado com os fundamentos essenciais de IA para quem tem pouco tempo mas quer entender e avaliar modelos na pratica clinica.</div>
+        <div class="format-includes">
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt1.i1">Modulos 00, 01, 02, 06 e 09</span></div>
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt1.i2">Videoaulas objetivas + resumos</span></div>
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt1.i3">Exercicios guiados com gabarito</span></div>
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt1.i4">Ideal para gestores e clinicos</span></div>
+        </div>
+      </div>
+
+      <div class="format-card featured">
+        <div class="format-badge" data-i18n="fmt2.badge">completo</div>
+        <div class="format-name" data-i18n="fmt2.name">Teoria + Pratica</div>
+        <div class="format-hours" data-i18n="fmt2.hours">~120 horas -- 28 semanas</div>
+        <div class="format-desc" data-i18n="fmt2.desc">Programa completo com conteudo teorico e pratica integrados. Cada modulo combina conceitos com notebooks interativos e exercicios com dados clinicos reais.</div>
+        <div class="format-includes">
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt2.i1">Todos os 10 modulos (00-09)</span></div>
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt2.i2">Teoria + notebooks lado a lado</span></div>
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt2.i3">Projeto integrador ao final</span></div>
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt2.i4">Ideal para pesquisadores e residentes</span></div>
+        </div>
+      </div>
+
+      <div class="format-card">
+        <div class="format-badge" data-i18n="fmt3.badge">hands-on</div>
+        <div class="format-name" data-i18n="fmt3.name">100% Pratico</div>
+        <div class="format-hours" data-i18n="fmt3.hours">~80 horas -- 20 semanas</div>
+        <div class="format-desc" data-i18n="fmt3.desc">Aprendizado totalmente baseado em projetos. Voce constroi pipelines de ML do zero, treina modelos com dados reais e faz deploy -- minimo de teoria, maximo de codigo.</div>
+        <div class="format-includes">
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt3.i1">Projetos end-to-end por modulo</span></div>
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt3.i2">Datasets clinicos reais</span></div>
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt3.i3">Code reviews e pair programming</span></div>
+          <div class="format-item"><span class="format-item-dot"></span><span data-i18n="fmt3.i4">Ideal para quem ja programa</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULO -->
+<section id="curriculo">
+  <div class="container">
+    <p class="section-label" data-i18n="cur.label">// curriculo</p>
+    <h2 class="section-title" data-i18n="cur.title">Trilha de Aprendizado</h2>
+    <div class="section-divider"></div>
+    <div class="modules-grid">
+
+      <div class="module-card">
+        <div class="module-header">
+          <span class="module-number">00</span>
+          <span class="module-duration" data-i18n="m00.dur">1 semana</span>
+        </div>
+        <div class="module-title" data-i18n="m00.title">Setup e Ambiente</div>
+        <div class="module-desc" data-i18n="m00.desc">Configuracao do Google Colab, primeiros passos com Python e ambiente de desenvolvimento.</div>
+        <div class="tech-pills">
+          <span class="pill">Google Colab</span>
+          <span class="pill">Python</span>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-header">
+          <span class="module-number">01</span>
+          <span class="module-duration" data-i18n="m01.dur">3 semanas</span>
+        </div>
+        <div class="module-title" data-i18n="m01.title">Python para Medicina</div>
+        <div class="module-desc" data-i18n="m01.desc">Fundamentos de Python com foco em manipulacao e analise de dados clinicos.</div>
+        <div class="tech-pills">
+          <span class="pill">Pandas</span>
+          <span class="pill">NumPy</span>
+          <span class="pill">Matplotlib</span>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-header">
+          <span class="module-number">02</span>
+          <span class="module-duration" data-i18n="m02.dur">4 semanas</span>
+        </div>
+        <div class="module-title" data-i18n="m02.title">Estatistica e ML Basico</div>
+        <div class="module-desc" data-i18n="m02.desc">Conceitos fundamentais de estatistica e primeiros modelos de machine learning.</div>
+        <div class="tech-pills">
+          <span class="pill">Scikit-learn</span>
+          <span class="pill">Estatistica</span>
+          <span class="pill">Regressao</span>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-header">
+          <span class="module-number">03</span>
+          <span class="module-duration" data-i18n="m03.dur">3 semanas</span>
+        </div>
+        <div class="module-title" data-i18n="m03.title">Dados Clinicos (EHR, FHIR, OMOP)</div>
+        <div class="module-desc" data-i18n="m03.desc">Trabalho com dados de prontuario eletronico e padroes de interoperabilidade.</div>
+        <div class="tech-pills">
+          <span class="pill">EHR</span>
+          <span class="pill">FHIR</span>
+          <span class="pill">OMOP</span>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-header">
+          <span class="module-number">04</span>
+          <span class="module-duration" data-i18n="m04.dur">3 semanas</span>
+        </div>
+        <div class="module-title" data-i18n="m04.title">NLP Clinico em Portugues</div>
+        <div class="module-desc" data-i18n="m04.desc">Processamento de linguagem natural aplicado a textos clinicos em portugues.</div>
+        <div class="tech-pills">
+          <span class="pill">NLP</span>
+          <span class="pill">spaCy</span>
+          <span class="pill">BERT</span>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-header">
+          <span class="module-number">05</span>
+          <span class="module-duration" data-i18n="m05.dur">3 semanas</span>
+        </div>
+        <div class="module-title" data-i18n="m05.title">Visao Computacional Medica</div>
+        <div class="module-desc" data-i18n="m05.desc">Redes neurais convolucionais para analise de imagens medicas e sinais.</div>
+        <div class="tech-pills">
+          <span class="pill">CNN</span>
+          <span class="pill">PyTorch</span>
+          <span class="pill">DICOM</span>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-header">
+          <span class="module-number">06</span>
+          <span class="module-duration" data-i18n="m06.dur">3 semanas</span>
+        </div>
+        <div class="module-title" data-i18n="m06.title">LLMs na Medicina</div>
+        <div class="module-desc" data-i18n="m06.desc">Large Language Models, IA generativa, RAG e uso critico na pratica clinica.</div>
+        <div class="tech-pills">
+          <span class="pill">GPT</span>
+          <span class="pill">Claude</span>
+          <span class="pill">RAG</span>
+          <span class="pill">Prompting</span>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-header">
+          <span class="module-number">07</span>
+          <span class="module-duration" data-i18n="m07.dur">3 semanas</span>
+        </div>
+        <div class="module-title" data-i18n="m07.title">Fairness e Vies em ML Medico</div>
+        <div class="module-desc" data-i18n="m07.desc">Identificacao e mitigacao de vieses algoritmicos em modelos de saude.</div>
+        <div class="tech-pills">
+          <span class="pill">SHAP</span>
+          <span class="pill">MCBoost</span>
+          <span class="pill">Fairness</span>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-header">
+          <span class="module-number">08</span>
+          <span class="module-duration" data-i18n="m08.dur">3 semanas</span>
+        </div>
+        <div class="module-title" data-i18n="m08.title">MLOps em Saude</div>
+        <div class="module-desc" data-i18n="m08.desc">Ciclo de vida de modelos de IA em producao no ambiente de saude.</div>
+        <div class="tech-pills">
+          <span class="pill">MLflow</span>
+          <span class="pill">Docker</span>
+          <span class="pill">CI/CD</span>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-header">
+          <span class="module-number">09</span>
+          <span class="module-duration" data-i18n="m09.dur">2 semanas</span>
+        </div>
+        <div class="module-title" data-i18n="m09.title">Etica e Regulacao</div>
+        <div class="module-desc" data-i18n="m09.desc">Cenario regulatorio e etico de IA na saude no Brasil e no mundo.</div>
+        <div class="tech-pills">
+          <span class="pill">LGPD</span>
+          <span class="pill">ANVISA</span>
+          <span class="pill">Etica</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="modules-note" data-i18n="cur.note">
+      Modulos 03 a 07 podem ser cursados em paralelo apos completar o Modulo 02.
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCE VAI APRENDER -->
+<section id="habilidades">
+  <div class="container">
+    <p class="section-label" data-i18n="out.label">// o que voce vai aprender</p>
+    <h2 class="section-title" data-i18n="out.title">Habilidades que Voce Vai Conquistar</h2>
+    <div class="section-divider"></div>
+    <div class="outcomes-list">
+      <div class="outcome-item">
+        <span class="outcome-check">&#10003;</span>
+        <span class="outcome-text" data-i18n="out1">Programar em Python para analise de dados clinicos</span>
+      </div>
+      <div class="outcome-item">
+        <span class="outcome-check">&#10003;</span>
+        <span class="outcome-text" data-i18n="out2">Construir e avaliar modelos de Machine Learning</span>
+      </div>
+      <div class="outcome-item">
+        <span class="outcome-check">&#10003;</span>
+        <span class="outcome-text" data-i18n="out3">Trabalhar com dados de prontuario eletronico (EHR, FHIR, OMOP)</span>
+      </div>
+      <div class="outcome-item">
+        <span class="outcome-check">&#10003;</span>
+        <span class="outcome-text" data-i18n="out4">Aplicar NLP em textos clinicos em portugues</span>
+      </div>
+      <div class="outcome-item">
+        <span class="outcome-check">&#10003;</span>
+        <span class="outcome-text" data-i18n="out5">Entender e aplicar visao computacional em imagens medicas</span>
+      </div>
+      <div class="outcome-item">
+        <span class="outcome-check">&#10003;</span>
+        <span class="outcome-text" data-i18n="out6">Utilizar LLMs (GPT, Claude, Gemini) de forma critica na pratica clinica</span>
+      </div>
+      <div class="outcome-item">
+        <span class="outcome-check">&#10003;</span>
+        <span class="outcome-text" data-i18n="out7">Identificar e mitigar vieses algoritmicos em modelos de saude</span>
+      </div>
+      <div class="outcome-item">
+        <span class="outcome-check">&#10003;</span>
+        <span class="outcome-text" data-i18n="out8">Compreender o ciclo de vida de um modelo de IA em producao</span>
+      </div>
+      <div class="outcome-item">
+        <span class="outcome-check">&#10003;</span>
+        <span class="outcome-text" data-i18n="out9">Navegar o cenario regulatorio e etico de IA na saude no Brasil</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENTOR -->
+<section id="mentor" class="bg-alt">
+  <div class="container">
+    <p class="section-label" data-i18n="mentor.label">// mentor</p>
+    <h2 class="section-title" data-i18n="mentor.title">Sobre o Mentor</h2>
+    <div class="section-divider"></div>
+    <div class="mentor-card">
+      <div class="mentor-name">Fabiano Barcellos Filho</div>
+      <div class="mentor-title" data-i18n="mentor.subtitle">Medico | Cientista de Dados | Doutorando FSP-USP</div>
+      <div class="mentor-bio" data-i18n="mentor.bio">
+        Pesquisa de doutorado em multicalibracacao e justica algoritmica em modelos preditivos de saude publica -- avaliando como tecnicas de calibracao pos-processamento reduzem disparidades entre subgrupos demograficos no SUS.
+      </div>
+      <div class="mentor-affiliations">
+        <div class="mentor-aff">
+          <span class="mentor-aff-dot"></span>
+          <span data-i18n="mentor.aff1">Gerente de Inovacao e IA -- Hapvida NotreDame Intermedica</span>
+        </div>
+        <div class="mentor-aff">
+          <span class="mentor-aff-dot"></span>
+          <span data-i18n="mentor.aff2">Pesquisador LABDAPS -- USP</span>
+        </div>
+        <div class="mentor-aff">
+          <span class="mentor-aff-dot"></span>
+          <span data-i18n="mentor.aff3">Co-fundador -- Medicina e IA / Find AI</span>
+        </div>
+      </div>
+      <a href="https://portfolio.fabianofilho.com" target="_blank" class="btn btn-outline" data-i18n="mentor.cta">Ver Portfolio Completo</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <div class="cta-section">
+      <p class="section-label" data-i18n="cta.label">// inscreva-se</p>
+      <h2 class="section-title" data-i18n="cta.title">Comece Sua Jornada em IA na Saude</h2>
+      <div class="section-divider" style="margin-left: auto; margin-right: auto;"></div>
+      <p class="cta-text" data-i18n="cta.text">
+        Vagas limitadas. Entre em contato para saber mais sobre o programa, valores e proximas turmas.
+      </p>
+      <div class="hero-cta">
+        <a href="https://www.linkedin.com/in/fabianofilho/" target="_blank" class="btn btn-primary">LinkedIn</a>
+        <a href="https://portfolio.fabianofilho.com" target="_blank" class="btn btn-outline" data-i18n="cta.portfolio">Portfolio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Mentoria Med IA</div>
+  <div style="color: var(--muted); font-size: 0.875rem;" data-i18n="footer.sub">Machine Learning e IA para Profissionais da Saude</div>
+  <ul class="footer-links">
+    <li><a href="https://portfolio.fabianofilho.com" target="_blank">Portfolio</a></li>
+    <li><a href="https://www.linkedin.com/in/fabianofilho/" target="_blank">LinkedIn</a></li>
+    <li><a href="https://github.com/fabianofilho" target="_blank">GitHub</a></li>
+  </ul>
+  <div class="footer-copy">&copy; 2026 Fabiano Barcellos Filho. Todos os direitos reservados.</div>
+</footer>
+
+<script>
+  var currentLang = 'pt';
+  var currentTheme = 'dark';
+
+  var moonIcon = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  var sunIcon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+  function toggleTheme() {
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.body.classList.toggle('light', currentTheme === 'light');
+    document.getElementById('theme-icon').innerHTML = currentTheme === 'dark' ? moonIcon : sunIcon;
+  }
+
+  var translations = {
+    pt: {
+      'nav.sobre': 'Sobre',
+      'nav.formatos': 'Formatos',
+      'nav.curriculo': 'Curriculo',
+      'nav.mentor': 'Mentor',
+      'nav.contato': 'Contato',
+      'hero.badge': 'Do Zero ao Avancado -- ~120 horas',
+      'hero.sub': 'Machine Learning e Inteligencia Artificial para Profissionais da Saude. Um programa estruturado para medicos e estudantes de medicina que desejam dominar IA aplicada a saude.',
+      'hero.cta1': 'Quero Participar',
+      'hero.cta2': 'Ver Curriculo',
+      'about.label': '// sobre o programa',
+      'about.title': 'O Que e a Mentoria Med IA?',
+      'about.p1': 'A <strong>Mentoria Med IA</strong> e um programa completo para profissionais da saude que desejam dominar Machine Learning e Inteligencia Artificial -- sem necessidade de experiencia previa em programacao.',
+      'about.p2': 'Com <strong>progressao gradual, exemplos clinicos reais e notebooks interativos</strong> executaveis no Google Colab, voce aprende no seu ritmo, sem instalar nada no computador.',
+      'about.p3': 'O programa foi desenhado por um <strong>medico e cientista de dados</strong>, com foco em aplicacoes praticas e relevantes para o contexto clinico brasileiro.',
+      'stat.modules': 'Modulos',
+      'stat.hours': 'Carga horaria',
+      'stat.weeks': 'Semanas',
+      'stat.prereq': 'Pre-requisito em codigo',
+      'audience.label': '// para quem',
+      'audience.title': 'Para Quem e Este Programa?',
+      'aud1.title': 'Estudantes de Medicina',
+      'aud1.desc': 'Interessados em pesquisa com IA e ciencia de dados aplicada a saude.',
+      'aud2.title': 'Medicos e Residentes',
+      'aud2.desc': 'Especialistas que querem entender e avaliar modelos de IA na pratica clinica.',
+      'aud3.title': 'Gestores de Saude',
+      'aud3.desc': 'Profissionais que precisam avaliar e implementar solucoes baseadas em IA.',
+      'aud4.title': 'Pesquisadores',
+      'aud4.desc': 'Pesquisadores da area da saude migrando para ciencia de dados e machine learning.',
+      'fmt.label': '// formatos',
+      'fmt.title': 'Escolha Seu Formato',
+      'fmt1.badge': 'essencial', 'fmt1.name': 'Direcionado', 'fmt1.hours': '~40 horas -- 10 semanas',
+      'fmt1.desc': 'Formato condensado e objetivo. Conteudo curado com os fundamentos essenciais de IA para quem tem pouco tempo mas quer entender e avaliar modelos na pratica clinica.',
+      'fmt1.i1': 'Modulos 00, 01, 02, 06 e 09', 'fmt1.i2': 'Videoaulas objetivas + resumos', 'fmt1.i3': 'Exercicios guiados com gabarito', 'fmt1.i4': 'Ideal para gestores e clinicos',
+      'fmt2.badge': 'completo', 'fmt2.name': 'Teoria + Pratica', 'fmt2.hours': '~120 horas -- 28 semanas',
+      'fmt2.desc': 'Programa completo com conteudo teorico e pratica integrados. Cada modulo combina conceitos com notebooks interativos e exercicios com dados clinicos reais.',
+      'fmt2.i1': 'Todos os 10 modulos (00-09)', 'fmt2.i2': 'Teoria + notebooks lado a lado', 'fmt2.i3': 'Projeto integrador ao final', 'fmt2.i4': 'Ideal para pesquisadores e residentes',
+      'fmt3.badge': 'hands-on', 'fmt3.name': '100% Pratico', 'fmt3.hours': '~80 horas -- 20 semanas',
+      'fmt3.desc': 'Aprendizado totalmente baseado em projetos. Voce constroi pipelines de ML do zero, treina modelos com dados reais e faz deploy -- minimo de teoria, maximo de codigo.',
+      'fmt3.i1': 'Projetos end-to-end por modulo', 'fmt3.i2': 'Datasets clinicos reais', 'fmt3.i3': 'Code reviews e pair programming', 'fmt3.i4': 'Ideal para quem ja programa',
+      'cur.label': '// curriculo',
+      'cur.title': 'Trilha de Aprendizado',
+      'm00.dur': '1 semana', 'm00.title': 'Setup e Ambiente', 'm00.desc': 'Configuracao do Google Colab, primeiros passos com Python e ambiente de desenvolvimento.',
+      'm01.dur': '3 semanas', 'm01.title': 'Python para Medicina', 'm01.desc': 'Fundamentos de Python com foco em manipulacao e analise de dados clinicos.',
+      'm02.dur': '4 semanas', 'm02.title': 'Estatistica e ML Basico', 'm02.desc': 'Conceitos fundamentais de estatistica e primeiros modelos de machine learning.',
+      'm03.dur': '3 semanas', 'm03.title': 'Dados Clinicos (EHR, FHIR, OMOP)', 'm03.desc': 'Trabalho com dados de prontuario eletronico e padroes de interoperabilidade.',
+      'm04.dur': '3 semanas', 'm04.title': 'NLP Clinico em Portugues', 'm04.desc': 'Processamento de linguagem natural aplicado a textos clinicos em portugues.',
+      'm05.dur': '3 semanas', 'm05.title': 'Visao Computacional Medica', 'm05.desc': 'Redes neurais convolucionais para analise de imagens medicas e sinais.',
+      'm06.dur': '3 semanas', 'm06.title': 'LLMs na Medicina', 'm06.desc': 'Large Language Models, IA generativa, RAG e uso critico na pratica clinica.',
+      'm07.dur': '3 semanas', 'm07.title': 'Fairness e Vies em ML Medico', 'm07.desc': 'Identificacao e mitigacao de vieses algoritmicos em modelos de saude.',
+      'm08.dur': '3 semanas', 'm08.title': 'MLOps em Saude', 'm08.desc': 'Ciclo de vida de modelos de IA em producao no ambiente de saude.',
+      'm09.dur': '2 semanas', 'm09.title': 'Etica e Regulacao', 'm09.desc': 'Cenario regulatorio e etico de IA na saude no Brasil e no mundo.',
+      'cur.note': 'Modulos 03 a 07 podem ser cursados em paralelo apos completar o Modulo 02.',
+      'out.label': '// o que voce vai aprender',
+      'out.title': 'Habilidades que Voce Vai Conquistar',
+      'out1': 'Programar em Python para analise de dados clinicos',
+      'out2': 'Construir e avaliar modelos de Machine Learning',
+      'out3': 'Trabalhar com dados de prontuario eletronico (EHR, FHIR, OMOP)',
+      'out4': 'Aplicar NLP em textos clinicos em portugues',
+      'out5': 'Entender e aplicar visao computacional em imagens medicas',
+      'out6': 'Utilizar LLMs (GPT, Claude, Gemini) de forma critica na pratica clinica',
+      'out7': 'Identificar e mitigar vieses algoritmicos em modelos de saude',
+      'out8': 'Compreender o ciclo de vida de um modelo de IA em producao',
+      'out9': 'Navegar o cenario regulatorio e etico de IA na saude no Brasil',
+      'mentor.label': '// mentor',
+      'mentor.title': 'Sobre o Mentor',
+      'mentor.subtitle': 'Medico | Cientista de Dados | Doutorando FSP-USP',
+      'mentor.bio': 'Pesquisa de doutorado em multicalibracacao e justica algoritmica em modelos preditivos de saude publica -- avaliando como tecnicas de calibracao pos-processamento reduzem disparidades entre subgrupos demograficos no SUS.',
+      'mentor.aff1': 'Gerente de Inovacao e IA -- Hapvida NotreDame Intermedica',
+      'mentor.aff2': 'Pesquisador LABDAPS -- USP',
+      'mentor.aff3': 'Co-fundador -- Medicina e IA / Find AI',
+      'mentor.cta': 'Ver Portfolio Completo',
+      'cta.label': '// inscreva-se',
+      'cta.title': 'Comece Sua Jornada em IA na Saude',
+      'cta.text': 'Vagas limitadas. Entre em contato para saber mais sobre o programa, valores e proximas turmas.',
+      'cta.portfolio': 'Portfolio',
+      'footer.sub': 'Machine Learning e IA para Profissionais da Saude'
+    },
+    en: {
+      'nav.sobre': 'About',
+      'nav.formatos': 'Formats',
+      'nav.curriculo': 'Curriculum',
+      'nav.mentor': 'Mentor',
+      'nav.contato': 'Contact',
+      'hero.badge': 'From Zero to Advanced -- ~120 hours',
+      'hero.sub': 'Machine Learning and Artificial Intelligence for Health Professionals. A structured program for doctors and medical students who want to master AI applied to healthcare.',
+      'hero.cta1': 'Join Now',
+      'hero.cta2': 'View Curriculum',
+      'about.label': '// about the program',
+      'about.title': 'What is Mentoria Med IA?',
+      'about.p1': '<strong>Mentoria Med IA</strong> is a comprehensive program for health professionals who want to master Machine Learning and Artificial Intelligence -- no prior programming experience required.',
+      'about.p2': 'With <strong>gradual progression, real clinical examples and interactive notebooks</strong> runnable on Google Colab, you learn at your own pace, without installing anything on your computer.',
+      'about.p3': 'The program was designed by a <strong>medical doctor and data scientist</strong>, focusing on practical and relevant applications for the Brazilian clinical context.',
+      'stat.modules': 'Modules',
+      'stat.hours': 'Total hours',
+      'stat.weeks': 'Weeks',
+      'stat.prereq': 'Coding prerequisites',
+      'audience.label': '// who is it for',
+      'audience.title': 'Who Is This Program For?',
+      'aud1.title': 'Medical Students',
+      'aud1.desc': 'Interested in AI research and data science applied to healthcare.',
+      'aud2.title': 'Physicians & Residents',
+      'aud2.desc': 'Specialists who want to understand and evaluate AI models in clinical practice.',
+      'aud3.title': 'Healthcare Managers',
+      'aud3.desc': 'Professionals who need to evaluate and implement AI-based solutions.',
+      'aud4.title': 'Researchers',
+      'aud4.desc': 'Health researchers transitioning to data science and machine learning.',
+      'fmt.label': '// formats',
+      'fmt.title': 'Choose Your Format',
+      'fmt1.badge': 'essential', 'fmt1.name': 'Directed', 'fmt1.hours': '~40 hours -- 10 weeks',
+      'fmt1.desc': 'Condensed and objective format. Curated content with essential AI fundamentals for those with limited time who want to understand and evaluate models in clinical practice.',
+      'fmt1.i1': 'Modules 00, 01, 02, 06 and 09', 'fmt1.i2': 'Objective video lessons + summaries', 'fmt1.i3': 'Guided exercises with answer key', 'fmt1.i4': 'Ideal for managers and clinicians',
+      'fmt2.badge': 'complete', 'fmt2.name': 'Theory + Practice', 'fmt2.hours': '~120 hours -- 28 weeks',
+      'fmt2.desc': 'Complete program with integrated theoretical content and practice. Each module combines concepts with interactive notebooks and exercises using real clinical data.',
+      'fmt2.i1': 'All 10 modules (00-09)', 'fmt2.i2': 'Theory + notebooks side by side', 'fmt2.i3': 'Capstone project at the end', 'fmt2.i4': 'Ideal for researchers and residents',
+      'fmt3.badge': 'hands-on', 'fmt3.name': '100% Practical', 'fmt3.hours': '~80 hours -- 20 weeks',
+      'fmt3.desc': 'Fully project-based learning. You build ML pipelines from scratch, train models with real data and deploy -- minimal theory, maximum code.',
+      'fmt3.i1': 'End-to-end projects per module', 'fmt3.i2': 'Real clinical datasets', 'fmt3.i3': 'Code reviews and pair programming', 'fmt3.i4': 'Ideal for those who already code',
+      'cur.label': '// curriculum',
+      'cur.title': 'Learning Path',
+      'm00.dur': '1 week', 'm00.title': 'Setup & Environment', 'm00.desc': 'Google Colab setup, first steps with Python and development environment.',
+      'm01.dur': '3 weeks', 'm01.title': 'Python for Medicine', 'm01.desc': 'Python fundamentals focused on clinical data manipulation and analysis.',
+      'm02.dur': '4 weeks', 'm02.title': 'Statistics & Basic ML', 'm02.desc': 'Fundamental statistics concepts and first machine learning models.',
+      'm03.dur': '3 weeks', 'm03.title': 'Clinical Data (EHR, FHIR, OMOP)', 'm03.desc': 'Working with electronic health record data and interoperability standards.',
+      'm04.dur': '3 weeks', 'm04.title': 'Clinical NLP in Portuguese', 'm04.desc': 'Natural language processing applied to clinical texts in Portuguese.',
+      'm05.dur': '3 weeks', 'm05.title': 'Medical Computer Vision', 'm05.desc': 'Convolutional neural networks for medical image and signal analysis.',
+      'm06.dur': '3 weeks', 'm06.title': 'LLMs in Medicine', 'm06.desc': 'Large Language Models, generative AI, RAG and critical use in clinical practice.',
+      'm07.dur': '3 weeks', 'm07.title': 'Fairness & Bias in Medical ML', 'm07.desc': 'Identifying and mitigating algorithmic biases in health models.',
+      'm08.dur': '3 weeks', 'm08.title': 'MLOps in Healthcare', 'm08.desc': 'AI model lifecycle in production within healthcare environments.',
+      'm09.dur': '2 weeks', 'm09.title': 'Ethics & Regulation', 'm09.desc': 'Regulatory and ethical landscape of AI in healthcare in Brazil and worldwide.',
+      'cur.note': 'Modules 03 to 07 can be taken in parallel after completing Module 02.',
+      'out.label': '// what you will learn',
+      'out.title': 'Skills You Will Gain',
+      'out1': 'Program in Python for clinical data analysis',
+      'out2': 'Build and evaluate Machine Learning models',
+      'out3': 'Work with electronic health record data (EHR, FHIR, OMOP)',
+      'out4': 'Apply NLP to clinical texts in Portuguese',
+      'out5': 'Understand and apply computer vision to medical images',
+      'out6': 'Use LLMs (GPT, Claude, Gemini) critically in clinical practice',
+      'out7': 'Identify and mitigate algorithmic biases in health models',
+      'out8': 'Understand the lifecycle of an AI model in production',
+      'out9': 'Navigate the regulatory and ethical landscape of AI in healthcare in Brazil',
+      'mentor.label': '// mentor',
+      'mentor.title': 'About the Mentor',
+      'mentor.subtitle': 'Medical Doctor | Data Scientist | PhD Candidate FSP-USP',
+      'mentor.bio': 'Doctoral research in multicalibration and algorithmic fairness in predictive public health models -- evaluating how post-processing calibration techniques reduce disparities across demographic subgroups in the Brazilian public health system (SUS).',
+      'mentor.aff1': 'Innovation & AI Manager -- Hapvida NotreDame Intermedica',
+      'mentor.aff2': 'Researcher LABDAPS -- USP',
+      'mentor.aff3': 'Co-founder -- Medicina e IA / Find AI',
+      'mentor.cta': 'View Full Portfolio',
+      'cta.label': '// sign up',
+      'cta.title': 'Start Your Journey in AI for Healthcare',
+      'cta.text': 'Limited spots available. Get in touch to learn more about the program, pricing and upcoming cohorts.',
+      'cta.portfolio': 'Portfolio',
+      'footer.sub': 'Machine Learning and AI for Health Professionals'
+    }
+  };
+
+  function applyTranslations(lang) {
+    var t = translations[lang];
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-html');
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'pt' ? 'en' : 'pt';
+    document.getElementById('lang-btn').textContent = currentLang === 'pt' ? 'EN' : 'PT';
+    applyTranslations(currentLang);
+  }
+</script>
+
+</body>
+</html>
