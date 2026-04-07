@@ -457,6 +457,45 @@
     /* ALT SECTION BG */
     .bg-alt { background: var(--bg2); }
 
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* NAV SCROLL STATE */
+    nav { transition: background 0.3s, border-color 0.3s, box-shadow 0.3s; }
+    nav.at-top { background: transparent !important; border-bottom-color: transparent !important; box-shadow: none !important; }
+    nav.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,0.1); }
+
+    /* NAV ACTIVE LINK */
+    .nav-links a { position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform 0.3s ease; }
+    .nav-links a.active { color: var(--accent); }
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    /* HERO CANVAS */
+    #hero-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* TYPING CURSOR */
+    .typing-cursor { display: inline-block; width: 2px; height: 1em; background: var(--accent); margin-left: 2px; vertical-align: text-bottom; animation: blink 0.7s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* MOUSE GLOW */
+    #mouse-glow { position: fixed; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(59,130,246,0.06), transparent 70%); pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); will-change: transform; transition: opacity 0.3s; opacity: 0; }
+
+    /* MODULE PROGRESS BAR */
+    .module-card { position: relative; overflow: hidden; }
+    .module-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.6s ease; }
+    .module-card.revealed::after { width: 100%; }
+
+    /* REDUCED MOTION */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .typing-cursor { animation: none; }
+      #hero-canvas { display: none; }
+      #mouse-glow { display: none; }
+      .module-card::after { transition: none; }
+    }
+
     @media (max-width: 768px) {
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .nav-links { display: none; }
@@ -467,6 +506,8 @@
   </style>
 </head>
 <body>
+
+<div id="mouse-glow"></div>
 
 <!-- NAV -->
 <nav>
@@ -492,6 +533,7 @@
 
 <!-- HERO -->
 <section class="hero">
+  <canvas id="hero-canvas"></canvas>
   <div class="hero-inner">
     <div class="hero-badge" data-i18n="hero.badge">Do Zero ao Avancado | ~120 horas</div>
     <h1>
@@ -520,30 +562,30 @@
 <!-- SOBRE -->
 <section id="sobre" class="bg-alt">
   <div class="container">
-    <p class="section-label" data-i18n="about.label">// sobre o programa</p>
-    <h2 class="section-title" data-i18n="about.title">O Que e a Mentoria Med IA?</h2>
-    <div class="section-divider"></div>
+    <p class="section-label reveal" data-i18n="about.label">// sobre o programa</p>
+    <h2 class="section-title reveal" data-i18n="about.title">O Que e a Mentoria Med IA?</h2>
+    <div class="section-divider reveal"></div>
     <div class="about-grid">
-      <div class="about-text">
+      <div class="about-text reveal">
         <p data-i18n-html="about.p1">A <strong>Mentoria Med IA</strong> e um programa completo para profissionais da saude que desejam dominar Machine Learning e Inteligencia Artificial, sem necessidade de experiencia previa em programacao.</p>
         <p data-i18n-html="about.p2">Com <strong>progressao gradual, exemplos clinicos reais e notebooks interativos</strong> executaveis no Google Colab, voce aprende no seu ritmo, sem instalar nada no computador.</p>
         <p data-i18n-html="about.p3">O programa foi desenhado por um <strong>medico e cientista de dados</strong>, com foco em aplicacoes praticas e relevantes para o contexto clinico brasileiro.</p>
       </div>
       <div class="about-stats">
-        <div class="stat-card">
-          <div class="stat-number">10</div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count="10">0</div>
           <div class="stat-label" data-i18n="stat.modules">Modulos</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">~120h</div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count-text="~120h">~120h</div>
           <div class="stat-label" data-i18n="stat.hours">Carga horaria</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">28</div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count="28">0</div>
           <div class="stat-label" data-i18n="stat.weeks">Semanas</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">0</div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count="0">0</div>
           <div class="stat-label" data-i18n="stat.prereq">Pre-requisito em codigo</div>
         </div>
       </div>
@@ -554,26 +596,26 @@
 <!-- PARA QUEM -->
 <section id="publico">
   <div class="container">
-    <p class="section-label" data-i18n="audience.label">// para quem</p>
-    <h2 class="section-title" data-i18n="audience.title">Para Quem e Este Programa?</h2>
-    <div class="section-divider"></div>
+    <p class="section-label reveal" data-i18n="audience.label">// para quem</p>
+    <h2 class="section-title reveal" data-i18n="audience.title">Para Quem e Este Programa?</h2>
+    <div class="section-divider reveal"></div>
     <div class="audience-grid">
-      <div class="audience-card">
+      <div class="audience-card reveal">
         <div class="audience-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg></div>
         <div class="audience-title" data-i18n="aud1.title">Estudantes de Medicina</div>
         <div class="audience-desc" data-i18n="aud1.desc">Interessados em pesquisa com IA e ciencia de dados aplicada a saude.</div>
       </div>
-      <div class="audience-card">
+      <div class="audience-card reveal">
         <div class="audience-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></div>
         <div class="audience-title" data-i18n="aud2.title">Medicos e Residentes</div>
         <div class="audience-desc" data-i18n="aud2.desc">Especialistas que querem entender e avaliar modelos de IA na pratica clinica.</div>
       </div>
-      <div class="audience-card">
+      <div class="audience-card reveal">
         <div class="audience-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></div>
         <div class="audience-title" data-i18n="aud3.title">Gestores de Saude</div>
         <div class="audience-desc" data-i18n="aud3.desc">Profissionais que precisam avaliar e implementar solucoes baseadas em IA.</div>
       </div>
-      <div class="audience-card">
+      <div class="audience-card reveal">
         <div class="audience-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M8 6h4"/><path d="M13 3v7"/><path d="M9 3v7"/></svg></div>
         <div class="audience-title" data-i18n="aud4.title">Pesquisadores</div>
         <div class="audience-desc" data-i18n="aud4.desc">Pesquisadores da area da saude migrando para ciencia de dados e machine learning.</div>
@@ -585,12 +627,12 @@
 <!-- FORMATOS -->
 <section id="formatos" class="bg-alt">
   <div class="container">
-    <p class="section-label" data-i18n="fmt.label">// formatos</p>
-    <h2 class="section-title" data-i18n="fmt.title">Escolha Seu Formato</h2>
-    <div class="section-divider"></div>
+    <p class="section-label reveal" data-i18n="fmt.label">// formatos</p>
+    <h2 class="section-title reveal" data-i18n="fmt.title">Escolha Seu Formato</h2>
+    <div class="section-divider reveal"></div>
     <div class="formats-grid">
 
-      <div class="format-card">
+      <div class="format-card reveal">
         <div class="format-badge" data-i18n="fmt1.badge">essencial</div>
         <div class="format-name" data-i18n="fmt1.name">Direcionado</div>
         <div class="format-hours" data-i18n="fmt1.hours">~40 horas | 10 semanas</div>
@@ -603,7 +645,7 @@
         </div>
       </div>
 
-      <div class="format-card featured">
+      <div class="format-card featured reveal">
         <div class="format-badge" data-i18n="fmt2.badge">completo</div>
         <div class="format-name" data-i18n="fmt2.name">Teoria + Pratica</div>
         <div class="format-hours" data-i18n="fmt2.hours">~120 horas | 28 semanas</div>
@@ -616,7 +658,7 @@
         </div>
       </div>
 
-      <div class="format-card">
+      <div class="format-card reveal">
         <div class="format-badge" data-i18n="fmt3.badge">hands-on</div>
         <div class="format-name" data-i18n="fmt3.name">100% Pratico</div>
         <div class="format-hours" data-i18n="fmt3.hours">~80 horas | 20 semanas</div>
@@ -636,12 +678,12 @@
 <!-- CURRICULO -->
 <section id="curriculo">
   <div class="container">
-    <p class="section-label" data-i18n="cur.label">// curriculo</p>
-    <h2 class="section-title" data-i18n="cur.title">Trilha de Aprendizado</h2>
-    <div class="section-divider"></div>
+    <p class="section-label reveal" data-i18n="cur.label">// curriculo</p>
+    <h2 class="section-title reveal" data-i18n="cur.title">Trilha de Aprendizado</h2>
+    <div class="section-divider reveal"></div>
     <div class="modules-grid">
 
-      <div class="module-card">
+      <div class="module-card reveal">
         <div class="module-header">
           <span class="module-number">00</span>
           <span class="module-duration" data-i18n="m00.dur">1 semana</span>
@@ -654,7 +696,7 @@
         </div>
       </div>
 
-      <div class="module-card">
+      <div class="module-card reveal">
         <div class="module-header">
           <span class="module-number">01</span>
           <span class="module-duration" data-i18n="m01.dur">3 semanas</span>
@@ -668,7 +710,7 @@
         </div>
       </div>
 
-      <div class="module-card">
+      <div class="module-card reveal">
         <div class="module-header">
           <span class="module-number">02</span>
           <span class="module-duration" data-i18n="m02.dur">4 semanas</span>
@@ -682,7 +724,7 @@
         </div>
       </div>
 
-      <div class="module-card">
+      <div class="module-card reveal">
         <div class="module-header">
           <span class="module-number">03</span>
           <span class="module-duration" data-i18n="m03.dur">3 semanas</span>
@@ -696,7 +738,7 @@
         </div>
       </div>
 
-      <div class="module-card">
+      <div class="module-card reveal">
         <div class="module-header">
           <span class="module-number">04</span>
           <span class="module-duration" data-i18n="m04.dur">3 semanas</span>
@@ -710,7 +752,7 @@
         </div>
       </div>
 
-      <div class="module-card">
+      <div class="module-card reveal">
         <div class="module-header">
           <span class="module-number">05</span>
           <span class="module-duration" data-i18n="m05.dur">3 semanas</span>
@@ -724,7 +766,7 @@
         </div>
       </div>
 
-      <div class="module-card">
+      <div class="module-card reveal">
         <div class="module-header">
           <span class="module-number">06</span>
           <span class="module-duration" data-i18n="m06.dur">3 semanas</span>
@@ -739,7 +781,7 @@
         </div>
       </div>
 
-      <div class="module-card">
+      <div class="module-card reveal">
         <div class="module-header">
           <span class="module-number">07</span>
           <span class="module-duration" data-i18n="m07.dur">3 semanas</span>
@@ -753,7 +795,7 @@
         </div>
       </div>
 
-      <div class="module-card">
+      <div class="module-card reveal">
         <div class="module-header">
           <span class="module-number">08</span>
           <span class="module-duration" data-i18n="m08.dur">3 semanas</span>
@@ -767,7 +809,7 @@
         </div>
       </div>
 
-      <div class="module-card">
+      <div class="module-card reveal">
         <div class="module-header">
           <span class="module-number">09</span>
           <span class="module-duration" data-i18n="m09.dur">2 semanas</span>
@@ -791,43 +833,43 @@
 <!-- O QUE VOCE VAI APRENDER -->
 <section id="habilidades">
   <div class="container">
-    <p class="section-label" data-i18n="out.label">// o que voce vai aprender</p>
-    <h2 class="section-title" data-i18n="out.title">Habilidades que Voce Vai Conquistar</h2>
-    <div class="section-divider"></div>
+    <p class="section-label reveal" data-i18n="out.label">// o que voce vai aprender</p>
+    <h2 class="section-title reveal" data-i18n="out.title">Habilidades que Voce Vai Conquistar</h2>
+    <div class="section-divider reveal"></div>
     <div class="outcomes-list">
-      <div class="outcome-item">
+      <div class="outcome-item reveal">
         <span class="outcome-check">&#10003;</span>
         <span class="outcome-text" data-i18n="out1">Programar em Python para analise de dados clinicos</span>
       </div>
-      <div class="outcome-item">
+      <div class="outcome-item reveal">
         <span class="outcome-check">&#10003;</span>
         <span class="outcome-text" data-i18n="out2">Construir e avaliar modelos de Machine Learning</span>
       </div>
-      <div class="outcome-item">
+      <div class="outcome-item reveal">
         <span class="outcome-check">&#10003;</span>
         <span class="outcome-text" data-i18n="out3">Trabalhar com dados de prontuario eletronico (EHR, FHIR, OMOP)</span>
       </div>
-      <div class="outcome-item">
+      <div class="outcome-item reveal">
         <span class="outcome-check">&#10003;</span>
         <span class="outcome-text" data-i18n="out4">Aplicar NLP em textos clinicos em portugues</span>
       </div>
-      <div class="outcome-item">
+      <div class="outcome-item reveal">
         <span class="outcome-check">&#10003;</span>
         <span class="outcome-text" data-i18n="out5">Entender e aplicar visao computacional em imagens medicas</span>
       </div>
-      <div class="outcome-item">
+      <div class="outcome-item reveal">
         <span class="outcome-check">&#10003;</span>
         <span class="outcome-text" data-i18n="out6">Utilizar LLMs (GPT, Claude, Gemini) de forma critica na pratica clinica</span>
       </div>
-      <div class="outcome-item">
+      <div class="outcome-item reveal">
         <span class="outcome-check">&#10003;</span>
         <span class="outcome-text" data-i18n="out7">Identificar e mitigar vieses algoritmicos em modelos de saude</span>
       </div>
-      <div class="outcome-item">
+      <div class="outcome-item reveal">
         <span class="outcome-check">&#10003;</span>
         <span class="outcome-text" data-i18n="out8">Compreender o ciclo de vida de um modelo de IA em producao</span>
       </div>
-      <div class="outcome-item">
+      <div class="outcome-item reveal">
         <span class="outcome-check">&#10003;</span>
         <span class="outcome-text" data-i18n="out9">Navegar o cenario regulatorio e etico de IA na saude no Brasil</span>
       </div>
@@ -838,10 +880,10 @@
 <!-- MENTOR -->
 <section id="mentor" class="bg-alt">
   <div class="container">
-    <p class="section-label" data-i18n="mentor.label">// mentor</p>
-    <h2 class="section-title" data-i18n="mentor.title">Sobre o Mentor</h2>
-    <div class="section-divider"></div>
-    <div class="mentor-card">
+    <p class="section-label reveal" data-i18n="mentor.label">// mentor</p>
+    <h2 class="section-title reveal" data-i18n="mentor.title">Sobre o Mentor</h2>
+    <div class="section-divider reveal"></div>
+    <div class="mentor-card reveal">
       <div class="mentor-photo">
         <img src="https://github.com/fabianofilho.png" alt="Fabiano Barcellos Filho" loading="lazy" />
       </div>
@@ -875,8 +917,8 @@
 <section id="contato">
   <div class="container">
     <div class="cta-section">
-      <p class="section-label" data-i18n="cta.label">// inscreva-se</p>
-      <h2 class="section-title" data-i18n="cta.title">Comece Sua Jornada em IA na Saude</h2>
+      <p class="section-label reveal" data-i18n="cta.label">// inscreva-se</p>
+      <h2 class="section-title reveal" data-i18n="cta.title">Comece Sua Jornada em IA na Saude</h2>
       <div class="section-divider" style="margin-left: auto; margin-right: auto;"></div>
       <p class="cta-text" data-i18n="cta.text">
         Preencha o formulario abaixo para receber mais informacoes sobre o programa, valores e proximas turmas.
@@ -1145,6 +1187,182 @@
     document.getElementById('lang-btn').textContent = currentLang === 'pt' ? 'EN' : 'PT';
     applyTranslations(currentLang);
   }
+
+  // ========== INTERACTIVE ENHANCEMENTS ==========
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // SCROLL REVEAL
+  (function() {
+    var reveals = document.querySelectorAll('.reveal');
+    if (reducedMotion) { reveals.forEach(function(el) { el.classList.add('active'); }); return; }
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          var parent = el.parentElement;
+          var siblings = parent ? Array.prototype.filter.call(parent.children, function(c) { return c.classList.contains('reveal'); }) : [];
+          var idx = siblings.indexOf(el);
+          if (idx > 0) el.style.transitionDelay = (idx * 0.1) + 's';
+          el.classList.add('active');
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    reveals.forEach(function(el) { observer.observe(el); });
+  })();
+
+  // STAT COUNTERS
+  (function() {
+    var started = false;
+    var stats = document.querySelectorAll('.stat-number[data-count], .stat-number[data-count-text]');
+    if (!stats.length) return;
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function animateNum(el) {
+      var target = parseInt(el.getAttribute('data-count'));
+      var dur = 1500; var t0 = null;
+      (function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        el.textContent = Math.round(target * easeOut(p));
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+      requestAnimationFrame(function f(ts) { if (!t0) t0 = ts; var p = Math.min((ts - t0) / dur, 1); el.textContent = Math.round(target * easeOut(p)); if (p < 1) requestAnimationFrame(f); });
+    }
+    function animateText(el) {
+      var target = el.getAttribute('data-count-text');
+      var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789~h';
+      var i = 0;
+      var iv = setInterval(function() {
+        if (i >= 8) { el.textContent = target; clearInterval(iv); return; }
+        var s = '';
+        for (var j = 0; j < target.length; j++) s += chars[Math.floor(Math.random() * chars.length)];
+        el.textContent = s; i++;
+      }, 80);
+    }
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting && !started) {
+          started = true;
+          stats.forEach(function(el) {
+            if (el.hasAttribute('data-count')) animateNum(el);
+            else animateText(el);
+          });
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    obs.observe(document.querySelector('.about-stats'));
+  })();
+
+  // NAV SCROLL SPY
+  (function() {
+    var sections = document.querySelectorAll('section[id]');
+    var navLinks = document.querySelectorAll('.nav-links a');
+    if (!sections.length || !navLinks.length) return;
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.getAttribute('id');
+          navLinks.forEach(function(link) {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function(s) { obs.observe(s); });
+  })();
+
+  // NAV TRANSPARENT AT TOP
+  (function() {
+    var nav = document.querySelector('nav');
+    nav.classList.add('at-top');
+    var ticking = false;
+    window.addEventListener('scroll', function() {
+      if (!ticking) {
+        requestAnimationFrame(function() {
+          if (window.scrollY > 80) { nav.classList.remove('at-top'); nav.classList.add('scrolled'); }
+          else { nav.classList.add('at-top'); nav.classList.remove('scrolled'); }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+  })();
+
+  // HERO CANVAS
+  (function() {
+    if (reducedMotion) return;
+    var canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var hero = canvas.parentElement;
+    var nc = window.innerWidth < 768 ? 20 : 40;
+    var nodes = [], maxD = 120;
+    function resize() { canvas.width = hero.offsetWidth; canvas.height = hero.offsetHeight; }
+    resize(); window.addEventListener('resize', resize);
+    var temp = document.createElement('div');
+    temp.style.color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    document.body.appendChild(temp);
+    var rgbStr = getComputedStyle(temp).color; document.body.removeChild(temp);
+    var m = rgbStr.match(/(\d+)/g); var rgb = m ? m.map(Number) : [59,130,246];
+    for (var i = 0; i < nc; i++) nodes.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4 });
+    (function draw() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for (var i=0;i<nodes.length;i++) {
+        var n=nodes[i]; n.x+=n.vx; n.y+=n.vy;
+        if(n.x<0||n.x>canvas.width) n.vx*=-1;
+        if(n.y<0||n.y>canvas.height) n.vy*=-1;
+        for(var j=i+1;j<nodes.length;j++) {
+          var o=nodes[j],dx=n.x-o.x,dy=n.y-o.y,d=Math.sqrt(dx*dx+dy*dy);
+          if(d<maxD){ctx.beginPath();ctx.strokeStyle='rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+((1-d/maxD)*0.2)+')';ctx.lineWidth=0.8;ctx.moveTo(n.x,n.y);ctx.lineTo(o.x,o.y);ctx.stroke();}
+        }
+        ctx.beginPath();ctx.arc(n.x,n.y,2,0,Math.PI*2);ctx.fillStyle='rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',0.3)';ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    })();
+  })();
+
+  // TYPING EFFECT
+  (function() {
+    if (reducedMotion) return;
+    var badge = document.querySelector('.hero-badge');
+    if (!badge) return;
+    var text = badge.textContent.trim();
+    var done = false;
+    badge.textContent = '';
+    var cursor = document.createElement('span');
+    cursor.className = 'typing-cursor';
+    badge.appendChild(cursor);
+    var ci = 0;
+    var iv = setInterval(function() {
+      if (ci < text.length) { badge.insertBefore(document.createTextNode(text[ci]), cursor); ci++; }
+      else { clearInterval(iv); done = true; setTimeout(function() { if (cursor.parentNode) cursor.parentNode.removeChild(cursor); }, 1400); }
+    }, 50);
+    var origApply = applyTranslations;
+    applyTranslations = function(lang) { origApply(lang); if (done) { var t = translations[lang]; var k = badge.getAttribute('data-i18n'); if (t && t[k]) badge.textContent = t[k]; } };
+  })();
+
+  // MOUSE GLOW
+  (function() {
+    if (reducedMotion || !window.matchMedia('(hover: hover)').matches) return;
+    var glow = document.getElementById('mouse-glow');
+    if (!glow) return;
+    document.addEventListener('mousemove', function(e) { glow.style.opacity='1'; glow.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%)'; });
+    document.addEventListener('mouseleave', function() { glow.style.opacity='0'; });
+  })();
+
+  // MODULE CARDS PROGRESS BAR
+  (function() {
+    if (reducedMotion) return;
+    var cards = document.querySelectorAll('.module-card');
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('revealed'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.3 });
+    cards.forEach(function(c) { obs.observe(c); });
+  })();
 
   var EDGE_URL = 'https://iutwiaxeienjhvkvrcul.supabase.co/functions/v1/mentoria-lead';
 
