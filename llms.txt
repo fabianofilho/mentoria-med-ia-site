@@ -1,0 +1,16 @@
+# Mentoria Med IA
+
+> Programa de mentoria em machine learning e inteligência artificial para médicos, estudantes de medicina e profissionais de saúde, do zero ao avançado, sem pré-requisito em programação. Criado e conduzido por Fabiano Barcellos Filho (Fabiano Filho, MD), médico e cientista de dados.
+
+Mentorship program in machine learning and artificial intelligence for physicians and health professionals, in Portuguese, from beginner to advanced, with no coding prerequisite. Led by Fabiano Barcellos Filho, MD.
+
+## O programa
+
+- Três formatos: Direcionado (cerca de 40 horas, 10 semanas), 100% Prático (cerca de 80 horas, 20 semanas) e Teoria + Prática (10 módulos, cerca de 120 horas, 28 semanas).
+- Exemplos clínicos reais e notebooks no Google Colab: Python, machine learning, deep learning, NLP clínico, LLMs e FHIR.
+- Valores e próximas turmas: pelo formulário de contato em https://mentoria.fabianofilho.com/#contato.
+
+## Mentor
+
+- [Fabiano Filho](https://fabianofilho.com/): médico e cientista de dados em São Paulo, doutorando em machine learning na Faculdade de Saúde Pública da USP (LABDAPS).
+- Curso gratuito relacionado: [ML para Médicos](https://curso.iamed.cc/).
