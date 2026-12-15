@@ -17,7 +17,7 @@ Landing page estática da Mentoria Med IA (index.html e CNAME, sem build). O tra
 
 ### EM PROGRESSO (parado aqui, para retomar)
 - [ ] **SEO: robots, sitemap, canônico, Open Graph, JSON-LD e llms.txt**: está na branch seo/robots-sitemap-schema (commit `75b9eb1`), que existe também no remoto. Falta abrir o PR e ter o ok do Fabiano. A branch foi cortada antes do redesign de 11/04 (a base é `6f9172c`), então o PR vai precisar de conferência de conflito em index.html.
-  - **Como retomar:** `cd ~/Projetos/mentoria-med-ia-site && git switch seo/robots-sitemap-schema && git diff origin/master --stat`
+  - **Como retomar:** na raiz do repositório, `git switch seo/robots-sitemap-schema && git diff origin/master --stat`
 
 ### PROXIMOS PASSOS NA ORDEM
 - [ ] **Conferir a branch de SEO contra a master atual**: a branch diverge do redesign de 11/04; fonte: `git log` das duas pontas.
